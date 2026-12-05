@@ -1,9 +1,9 @@
 import {useCallback,useState} from "react";
-import {Plus,Target,ArrowDownToLine,ArrowUpFromLine,Archive,RefreshCw} from "lucide-react";
+import {Plus,Target,ArrowDownToLine,ArrowUpFromLine,Archive} from "lucide-react";
 import {accountService,goalService,formatMoney,majorToMinor,minorToMajor,currencyDigits,errorMessage} from "../services/financeService";
 import {PageHeader,Modal,TextField,SelectField,StateBlock,Badge,ErrorText} from "../components/ui/FinanceUI";
 import {useResource} from "../hooks/useResource";
-const today=()=>new Date().toISOString().slice(0,10),status=["Active","Completed","Archived"];
+const status=["Active","Completed","Archived"];
 export default function Goals(){
  const loader=useCallback(async()=>goalService.list({limit:100,sortBy:"createdAt",sortOrder:"desc"}),[]),{data,reload,loading,error}=useResource(loader,[loader]);
  const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
