@@ -24,7 +24,7 @@ export default function App() {
       <Route element={<PublicRoute />}><Route path="/login" element={<Login}/><Route path="/register" element={<Register}/></Route>
       <Route element={<ProtectedRoute />}><Route element={<AppLayout}>
         <Route index element={<Dashboard/>}/>
-        <Route path="transactions" element={<Transactions/>}/>
+        <Route path="transactions/new" element={<Transactions/>}/><Route path="transactions" element={<Transactions/>}/>
         <Route path="accounts" element={<Accounts/>}/>
         <Route path="budgets" element={<Budgets/>}/>
         <Route path="recurring" element={<Recurring/>}/>
