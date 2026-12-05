@@ -6,8 +6,8 @@ import {PageHeader,Modal,TextField,SelectField,StateBlock,Badge,ErrorText} from 
 import {useResource} from "../hooks/useResource";
 export default function Budgets(){
  const now=new Date(),[period,setPeriod]=useState({periodYear:now.getFullYear(),periodMonth:now.getMonth()+1});
- const loader=useCallback(()=>budgetService.list(period),[period]),{data,loading,error,reload}=useResource(loader,[loader]);
- const currLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(currLoader,[currLoader]),currencies=[...new Set((accounts.data||[]).map(a=>a.currency))];
+ const loader=useCallback(()=>budgetService.list(period),[period]),{data,loading,error,reload}=useResource(loader);
+ const currLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(currLoader),currencies=[...new Set((accounts.data||[]).map(a=>a.currency))];
  const [open,setOpen]=useState(false),[editing,setEditing]=useState(null),[form,setForm]=useState({budgetType:"0",categoryId:"1",currency:"INR",amount:""}),[saving,setSaving]=useState(false),[formError,setFormError]=useState("");
  const set=(k,v)=>setForm(o=>({...o,[k]:v})),move=n=>setPeriod(p=>{const d=new Date(p.periodYear,p.periodMonth-1+n,1);return{periodYear:d.getFullYear(),periodMonth:d.getMonth()+1};});
  const submit=async e=>{e.preventDefault();setSaving(true);setFormError("");try{const amountMinor=majorToMinor(form.amount,form.currency);if(editing)await budgetService.update(editing.budgetId,{amountMinor});else{const p={budgetType:Number(form.budgetType),currency:form.currency,amountMinor,...period};if(Number(form.budgetType)===1){p.categoryId=Number(form.categoryId);p.categorySource=0;}await budgetService.create(p);}setOpen(false);await reload();}catch(err){setFormError(errorMessage(err));}finally{setSaving(false);}};
