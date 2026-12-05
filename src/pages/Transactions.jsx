@@ -10,6 +10,7 @@ export default function Transactions(){
  const location=useLocation();
  const navigate=useNavigate();
  const [filters,setFilters]=useState({search:"",type:"",startDate:"",endDate:"",page:1});
+ useEffect(()=>{const searchTerm=new URLSearchParams(location.search).get("search")||"";setFilters(current=>current.search===searchTerm?current:{...current,search:searchTerm,page:1});},[location.search]);
  const loader=useCallback(()=>{const p={page:filters.page,limit:20};if(filters.search.trim())p.search=filters.search.trim();if(filters.type!=="")p.type=filters.type;if(filters.startDate)p.startDate=new Date(filters.startDate+"T00:00:00.000Z").toISOString();if(filters.endDate)p.endDate=new Date(filters.endDate+"T23:59:59.999Z").toISOString();return transactionService.list(p);},[filters]);
  const {data,loading,error,reload}=useResource(loader,[loader]),accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
  const refundLoader=useCallback(async()=>transactionService.list({type:0,limit:100}),[]);
@@ -24,7 +25,7 @@ export default function Transactions(){
  const submit=async e=>{e.preventDefault();setSaving(true);setFormError("");try{if(editing)await transactionService.update(editing.transactionId,{note:form.note,date:iso(form.date)});else{
   if(!account)throw new Error("Choose an active account.");
   const payload={type,amountMinor:majorToMinor(form.amount,account.currency),currency:account.currency,accountId:account.accountId,note:form.note,date:iso(form.date)};
-  if(type!==2){const category=categories.find(c=>c.id===Number(form.categoryId));payload.categoryId=Number(form.categoryId);payload.categoryType=type===1?1:0;payload.categorySource=Number(form.categorySource||0);}
+  if(type!==2){payload.categoryId=Number(form.categoryId);payload.categoryType=type===1?1:0;payload.categorySource=Number(form.categorySource||0);}
   if(type===2){if(!destination)throw new Error("Choose a destination account.");payload.destinationAccountId=destination.accountId;if(destination.currency!==account.currency){payload.destinationAmountMinor=majorToMinor(form.destinationAmount,destination.currency);payload.exchangeRate=String(form.exchangeRate).trim();}}
   if(type===3){
    if(!refundOriginal)throw new Error("Choose the original expense for this refund.");
