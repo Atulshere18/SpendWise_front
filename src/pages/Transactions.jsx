@@ -7,6 +7,8 @@ import { PageHeader,Modal,TextField,SelectField,StateBlock,Badge,ErrorText } fro
 import { useResource } from "../hooks/useResource";
 const types=["Expense","Income","Transfer","Refund"],today=()=>new Date().toISOString().slice(0,10),blank={type:"0",amount:"",accountId:"",destinationAccountId:"",destinationAmount:"",exchangeRate:"",categoryId:"1",categorySource:"0",originalTransactionId:"",note:"",date:today()},iso=d=>new Date(d+"T12:00:00.000Z").toISOString();
 export default function Transactions(){
+ const location=useLocation();
+ const navigate=useNavigate();
  const [filters,setFilters]=useState({search:"",type:"",startDate:"",endDate:"",page:1});
  const loader=useCallback(()=>{const p={page:filters.page,limit:20};if(filters.search.trim())p.search=filters.search.trim();if(filters.type!=="")p.type=filters.type;if(filters.startDate)p.startDate=new Date(filters.startDate+"T00:00:00.000Z").toISOString();if(filters.endDate)p.endDate=new Date(filters.endDate+"T23:59:59.999Z").toISOString();return transactionService.list(p);},[filters]);
  const {data,loading,error,reload}=useResource(loader,[loader]),accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
