@@ -7,8 +7,8 @@ import {useResource} from "../hooks/useResource";
 const colors=["#10B981","#34D399","#059669","#6EE7B7","#0F766E","#A7F3D0","#64748B"];
 export default function Analytics(){
  const [filters,setFilters]=useState({period:"month",currency:"INR"});
- const loader=useCallback(()=>analyticsService.get(filters),[filters]),{data,loading,error,reload}=useResource(loader,[loader]);
- const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]),currencies=[...new Set((accounts.data||[]).map(a=>a.currency))];
+ const loader=useCallback(()=>analyticsService.get(filters),[filters]),{data,loading,error,reload}=useResource(loader);
+ const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader),currencies=[...new Set((accounts.data||[]).map(a=>a.currency))];
  const summary=data?.summary||{},trends=data?.spendingTrends||[],categories=data?.categoryBreakdown||[];
  const chart=useMemo(()=>trends.map(x=>({label:x.date,Income:Number(x.incomeMinor||0)/(10**currencyDigits(filters.currency)),Expenses:Number(x.netExpensesMinor||0)/(10**currencyDigits(filters.currency))})),[trends,filters.currency]);
  const breakdown=useMemo(()=>categories.filter(x=>Number(x.netExpensesMinor)>0).map(x=>({...x,name:x.categoryName||"Category"})),[categories]);
