@@ -25,7 +25,9 @@ import {
   Cell,
 } from "recharts";
 
-import { useDashboard } from "../hooks/useDashboard";\nimport { budgetService, formatMoney as formatFinanceMoney } from "../services/financeService";\nimport { useResource } from "../hooks/useResource";
+import { useDashboard } from "../hooks/useDashboard";
+import { budgetService, formatMoney as formatFinanceMoney } from "../services/financeService";
+import { useResource } from "../hooks/useResource";
 
 const CHART_COLORS = [
   "#10B981",
@@ -278,6 +280,8 @@ export default function Dashboard() {
   const currency = dashboard?.user?.baseCurrency || "INR";
   const budgetLoader = useCallback(() => budgetService.list(), []);
   const { data: budgetItems, loading: budgetsLoading, error: budgetsError } = useResource(budgetLoader, [budgetLoader]);
+  const budgetLoader = useCallback(() => budgetService.list(), []);
+  const { data: budgetItems, loading: budgetsLoading, error: budgetsError } = useResource(budgetLoader, [budgetLoader]);
 
   // Balance summary
   const balance = useMemo(() => {
@@ -303,10 +307,7 @@ export default function Dashboard() {
       now.getMonth() + 1
     ).padStart(2, "0")}`;
 
-    return (
-      trendMonths.find((item) => item.month === currentKey) ||
-      trendMonths[trendMonths.length - 1]
-    );
+    return trendMonths.find((item) => item.month === currentKey);
   }, [trendMonths]);
 
   // Expense categories
@@ -746,31 +747,54 @@ export default function Dashboard() {
       </SectionCard>
 
       {/* Budget overview */}
-      <SectionCard title="Budget Overview">
-        {dashboard.budget?.available ? (
-          <p className="text-sm text-[var(--sw-text-secondary)]">
-            Budget information is available. Detailed budget
-            progress will be displayed here.
-          </p>
-        ) : (
+      <SectionCard
+        title="Budget Overview"
+        action={
+          <button
+            onClick={() => navigate("/budgets")}
+            className="flex items-center gap-1 text-sm font-medium text-[var(--sw-primary)]"
+          >
+            Manage budgets <ArrowRight size={15} />
+          </button>
+        }
+      >
+        {budgetsLoading ? (
+          <p className="py-6 text-sm text-[var(--sw-text-secondary)]">Loading budget progress…</p>
+        ) : budgetsError ? (
+          <p className="py-6 text-sm text-red-500">{budgetsError}</p>
+        ) : !budgetItems?.length ? (
           <div className="flex flex-col gap-3 rounded-xl bg-[var(--sw-bg)] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-medium text-[var(--sw-text)]">
-                Start planning your budget
-              </p>
-
-              <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
-                Set monthly spending limits and track your expenses.
-              </p>
+              <p className="font-medium text-[var(--sw-text)]">Start planning your budget</p>
+              <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">Set monthly spending limits and track your expenses.</p>
             </div>
-
-            <button
-              onClick={() => navigate("/budgets")}
-              className="sw-button-secondary w-fit"
-            >
-              Manage budgets
-              <ArrowRight size={15} />
+            <button onClick={() => navigate("/budgets")} className="sw-button-secondary w-fit">
+              Create budget <ArrowRight size={15} />
             </button>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {budgetItems.slice(0, 4).map((budget) => {
+              const usage = budget.usage || {};
+              const percent = Math.max(0, Number(usage.percentageUsed) || 0);
+              const remaining = Number(usage.remainingMinor) || 0;
+              return (
+                <div key={budget.budgetId}>
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-medium">{budget.budgetType === 0 ? "Overall budget" : "Category budget"}</span>
+                    <span className="text-[var(--sw-text-secondary)]">
+                      {formatFinanceMoney(usage.spentMinor || 0, budget.currency)} / {formatFinanceMoney(budget.amountMinor, budget.currency)}
+                    </span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full" style={{ background: "var(--sw-surface-secondary)" }}>
+                    <div className="h-full rounded-full" style={{ width: `${Math.min(percent, 100)}%`, background: percent >= 100 ? "#dc6262" : percent >= 75 ? "#d97706" : "#059669" }} />
+                  </div>
+                  <p className={`mt-1 text-xs ${remaining < 0 ? "text-red-500" : "text-[var(--sw-text-secondary)]"}`}>
+                    {percent.toFixed(0)}% used · {formatFinanceMoney(Math.abs(remaining), budget.currency)} {remaining < 0 ? "over limit" : "remaining"}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         )}
       </SectionCard>
