@@ -270,7 +270,7 @@ export default function Dashboard() {
 
   const currency = dashboard?.user?.baseCurrency || "INR";
   const budgetLoader = useCallback(() => budgetService.list(), []);
-  const { data: budgetItems, loading: budgetsLoading, error: budgetsError } = useResource(budgetLoader, [budgetLoader]);
+  const { data: budgetItems, loading: budgetsLoading, error: budgetsError } = useResource(budgetLoader);
 
   // Balance summary
   const balance = useMemo(() => {
