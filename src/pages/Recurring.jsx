@@ -8,8 +8,8 @@ const today=()=>new Date().toISOString().slice(0,10);
 const labels=["Expense","Income"], statuses=["Active","Paused","Completed","Cancelled"];
 export default function Recurring(){
  const loader=useCallback(async()=>{const r=await recurringService.list();return Array.isArray(r)?r:[];},[]);
- const {data,loading,error,reload}=useResource(loader,[loader]);
- const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
+ const {data,loading,error,reload}=useResource(loader);
+ const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader);
  const [open,setOpen]=useState(false),[form,setForm]=useState({transactionType:"0",amount:"",accountId:"",categoryId:"1",frequency:"2",interval:"1",startDate:today(),endDate:"",dayOfWeek:"1",dayOfMonth:"1",note:""}),[saving,setSaving]=useState(false),[formError,setFormError]=useState("");
  const set=(k,v)=>setForm(o=>({...o,[k]:v})),type=Number(form.transactionType),account=accounts.data?.find(a=>a.accountId===Number(form.accountId)),categories=type===1?INCOME_CATEGORIES:EXPENSE_CATEGORIES;
  const create=()=>{const a=accounts.data?.[0];setForm({...form,accountId:String(a?.accountId||""),amount:"",startDate:today(),endDate:""});setFormError("");setOpen(true);};
