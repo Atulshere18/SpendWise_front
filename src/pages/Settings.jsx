@@ -1,4 +1,4 @@
-import {Monitor,ShieldCheck,UserRound,Globe2} from "lucide-react";
+import {Monitor,ShieldCheck,UserRound} from "lucide-react";
 import {useAuth} from "../context/AuthContext";
 import {useTheme} from "../context/ThemeContext";
 import {PageHeader,Badge} from "../components/ui/FinanceUI";
