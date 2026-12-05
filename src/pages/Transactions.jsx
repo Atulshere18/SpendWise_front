@@ -13,9 +13,9 @@ export default function Transactions(){
  const isQuickAdd=location.pathname.endsWith("/new");
  const [filters,setFilters]=useState({type:"",startDate:"",endDate:"",page:1});
  const loader=useCallback(()=>{const p={page:filters.page,limit:20};if(searchParam.trim())p.search=searchParam.trim();if(filters.type!=="")p.type=filters.type;if(filters.startDate)p.startDate=new Date(filters.startDate+"T00:00:00.000Z").toISOString();if(filters.endDate)p.endDate=new Date(filters.endDate+"T23:59:59.999Z").toISOString();return transactionService.list(p);},[filters,searchParam]);
- const {data,loading,error,reload}=useResource(loader,[loader]),accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
+ const {data,loading,error,reload}=useResource(loader),accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader);
  const refundLoader=useCallback(async()=>transactionService.list({type:0,limit:100}),[]);
- const refundState=useResource(refundLoader,[refundLoader]);
+ const refundState=useResource(refundLoader);
  const [open,setOpen]=useState(false),[editing,setEditing]=useState(null),[form,setForm]=useState(blank),[saving,setSaving]=useState(false),[formError,setFormError]=useState("");
  const set=(k,v)=>setForm(o=>({...o,[k]:v})),type=Number(form.type),account=accounts.data?.find(a=>a.accountId===Number(form.accountId)),destination=accounts.data?.find(a=>a.accountId===Number(form.destinationAccountId)),categories=type===1?INCOME_CATEGORIES:EXPENSE_CATEGORIES;
  const refunds=(refundState.data?.items||[]).filter(t=>t.type===0&&(t.refundedAmountMinor||0)<t.amountMinor);
