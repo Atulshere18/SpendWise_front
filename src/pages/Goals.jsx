@@ -5,8 +5,8 @@ import {PageHeader,Modal,TextField,SelectField,StateBlock,Badge,ErrorText} from 
 import {useResource} from "../hooks/useResource";
 const status=["Active","Completed","Archived"];
 export default function Goals(){
- const loader=useCallback(async()=>goalService.list({limit:100,sortBy:"createdAt",sortOrder:"desc"}),[]),{data,reload,loading,error}=useResource(loader,[loader]);
- const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader,[accountLoader]);
+ const loader=useCallback(async()=>goalService.list({limit:100,sortBy:"createdAt",sortOrder:"desc"}),[]),{data,reload,loading,error}=useResource(loader);
+ const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader);
  const [open,setOpen]=useState(false),[selected,setSelected]=useState(null),[mode,setMode]=useState("create"),[form,setForm]=useState({name:"",description:"",currency:"INR",targetAmount:"",targetDate:"",amount:"",accountId:"",note:""}),[saving,setSaving]=useState(false),[formError,setFormError]=useState("");
  const set=(k,v)=>setForm(o=>({...o,[k]:v})),items=data?.items||[];
  const create=()=>{setSelected(null);setMode("create");setForm({name:"",description:"",currency:accounts.data?.[0]?.currency||"INR",targetAmount:"",targetDate:"",amount:"",accountId:"",note:""});setFormError("");setOpen(true);};
