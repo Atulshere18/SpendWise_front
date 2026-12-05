@@ -86,14 +86,14 @@ export const currencyDigits = (currency = "INR") => {
   catch { return 2; }
 };
 
-export const majorToMinor = (value, currency = "INR") => {
+export const majorToMinor = (value, currency = "INR", { allowZero = false } = {}) => {
   const digits = currencyDigits(currency);
   const input = String(value ?? "").trim();
   if (!/^\d+(?:\.\d+)?$/.test(input)) throw new Error("Enter a valid positive amount.");
   const [whole, fraction = ""] = input.split(".");
   if (fraction.length > digits) throw new Error(`This currency supports at most ${digits} decimal places.`);
   const minor = BigInt(whole) * (10n ** BigInt(digits)) + BigInt(fraction.padEnd(digits, "0") || "0");
-  if (minor <= 0n || minor > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("Amount is outside the supported range.");
+  if ((allowZero ? minor < 0n : minor <= 0n) || minor > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("Amount is outside the supported range.");
   return Number(minor);
 };
 
