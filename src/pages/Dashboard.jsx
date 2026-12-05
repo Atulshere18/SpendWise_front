@@ -177,7 +177,7 @@ function SummaryCard({
   return (
     <div className="sw-card flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--sw-muted)]">
+        <p className="text-sm text-[var(--sw-text-secondary)]">
           {title}
         </p>
 
@@ -197,7 +197,7 @@ function SummaryCard({
           {amount}
         </h3>
 
-        <p className="mt-1 text-xs text-[var(--sw-muted)]">
+        <p className="mt-1 text-xs text-[var(--sw-text-secondary)]">
           {description}
         </p>
       </div>
@@ -227,11 +227,11 @@ function EmptyState({ message }) {
       <div className="rounded-full bg-[var(--sw-bg)] p-4">
         <Receipt
           size={24}
-          className="text-[var(--sw-muted)]"
+          className="text-[var(--sw-text-secondary)]"
         />
       </div>
 
-      <p className="text-sm text-[var(--sw-muted)]">
+      <p className="text-sm text-[var(--sw-text-secondary)]">
         {message}
       </p>
     </div>
@@ -397,7 +397,7 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[var(--sw-muted)]">
+          <p className="text-sm text-[var(--sw-text-secondary)]">
             {new Date().toLocaleDateString("en-IN", {
               weekday: "long",
               day: "numeric",
@@ -410,7 +410,7 @@ export default function Dashboard() {
             Good {greeting}, {firstName}!
           </h1>
 
-          <p className="mt-1 text-sm text-[var(--sw-muted)]">
+          <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
             Here's what's happening with your money.
           </p>
         </div>
@@ -511,7 +511,7 @@ export default function Dashboard() {
                       axisLine={false}
                       tickLine={false}
                       tick={{
-                        fill: "var(--sw-muted)",
+                        fill: "var(--sw-text-secondary)",
                         fontSize: 12,
                       }}
                     />
@@ -521,7 +521,7 @@ export default function Dashboard() {
                       tickLine={false}
                       width={75}
                       tick={{
-                        fill: "var(--sw-muted)",
+                        fill: "var(--sw-text-secondary)",
                         fontSize: 11,
                       }}
                       tickFormatter={(value) =>
@@ -670,7 +670,7 @@ export default function Dashboard() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[550px] text-left">
               <thead>
-                <tr className="border-b border-[var(--sw-border)] text-xs text-[var(--sw-muted)]">
+                <tr className="border-b border-[var(--sw-border)] text-xs text-[var(--sw-text-secondary)]">
                   <th className="pb-3 font-medium">Transaction</th>
                   <th className="pb-3 font-medium">Account</th>
                   <th className="pb-3 font-medium">Date</th>
@@ -701,12 +701,12 @@ export default function Dashboard() {
                             type}
                         </div>
 
-                        <div className="mt-1 text-xs text-[var(--sw-muted)]">
+                        <div className="mt-1 text-xs text-[var(--sw-text-secondary)]">
                           {type}
                         </div>
                       </td>
 
-                      <td className="py-4 text-sm text-[var(--sw-muted)]">
+                      <td className="py-4 text-sm text-[var(--sw-text-secondary)]">
                         {transaction.accounts
                           ?.map(
                             (account) => account.accountName
@@ -715,7 +715,7 @@ export default function Dashboard() {
                           .join(", ") || "—"}
                       </td>
 
-                      <td className="py-4 text-sm text-[var(--sw-muted)]">
+                      <td className="py-4 text-sm text-[var(--sw-text-secondary)]">
                         {formatDate(transaction.date)}
                       </td>
 
@@ -746,7 +746,7 @@ export default function Dashboard() {
       {/* Budget overview */}
       <SectionCard title="Budget Overview">
         {dashboard.budget?.available ? (
-          <p className="text-sm text-[var(--sw-muted)]">
+          <p className="text-sm text-[var(--sw-text-secondary)]">
             Budget information is available. Detailed budget
             progress will be displayed here.
           </p>
@@ -757,7 +757,7 @@ export default function Dashboard() {
                 Start planning your budget
               </p>
 
-              <p className="mt-1 text-sm text-[var(--sw-muted)]">
+              <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
                 Set monthly spending limits and track your expenses.
               </p>
             </div>
