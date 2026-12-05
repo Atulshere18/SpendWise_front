@@ -1,5 +1,5 @@
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowDownLeft,
@@ -25,7 +25,7 @@ import {
   Cell,
 } from "recharts";
 
-import { useDashboard } from "../hooks/useDashboard";
+import { useDashboard } from "../hooks/useDashboard";\nimport { budgetService, formatMoney as formatFinanceMoney } from "../services/financeService";\nimport { useResource } from "../hooks/useResource";
 
 const CHART_COLORS = [
   "#10B981",
@@ -276,6 +276,8 @@ export default function Dashboard() {
   );
 
   const currency = dashboard?.user?.baseCurrency || "INR";
+  const budgetLoader = useCallback(() => budgetService.list(), []);
+  const { data: budgetItems, loading: budgetsLoading, error: budgetsError } = useResource(budgetLoader, [budgetLoader]);
 
   // Balance summary
   const balance = useMemo(() => {
