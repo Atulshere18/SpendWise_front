@@ -1,8 +1,8 @@
 import {useCallback,useMemo,useState} from "react";
-import {Download,RefreshCw,TrendingUp,TrendingDown,Wallet} from "lucide-react";
+import {RefreshCw,TrendingUp,TrendingDown,Wallet} from "lucide-react";
 import {ResponsiveContainer,BarChart,Bar,CartesianGrid,XAxis,YAxis,Tooltip,PieChart,Pie,Cell} from "recharts";
 import {analyticsService,accountService,formatMoney,currencyDigits,errorMessage} from "../services/financeService";
-import {PageHeader,SelectField,StateBlock,Badge} from "../components/ui/FinanceUI";
+import {PageHeader,SelectField,StateBlock} from "../components/ui/FinanceUI";
 import {useResource} from "../hooks/useResource";
 const colors=["#10B981","#34D399","#059669","#6EE7B7","#0F766E","#A7F3D0","#64748B"];
 export default function Analytics(){
