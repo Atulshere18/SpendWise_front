@@ -1,12 +1,5 @@
-export const DEFAULT_CATEGORIES = [
-  { categoryId: 1, name: "Food", type: 0 }, { categoryId: 2, name: "Travel", type: 0 },
-  { categoryId: 3, name: "Shopping", type: 0 }, { categoryId: 4, name: "Bills", type: 0 },
-  { categoryId: 5, name: "Rent", type: 0 }, { categoryId: 6, name: "Entertainment", type: 0 },
-  { categoryId: 7, name: "Health", type: 0 }, { categoryId: 8, name: "Education", type: 0 },
-  { categoryId: 9, name: "Subscription", type: 0 }, { categoryId: 10, name: "Other", type: 0 },
-  { categoryId: 101, name: "Salary", type: 1 }, { categoryId: 102, name: "Freelance", type: 1 },
-  { categoryId: 103, name: "Business", type: 1 }, { categoryId: 104, name: "Investment", type: 1 },
-  { categoryId: 105, name: "Gift", type: 1 }, { categoryId: 106, name: "Other", type: 1 },
-];
-export const ACCOUNT_TYPES = ["Cash", "Bank", "Credit card", "Wallet", "Savings"];
-export const FREQUENCIES = ["Daily", "Weekly", "Monthly", "Yearly"];
+export const EXPENSE_CATEGORIES=[{id:1,name:"Food"},{id:2,name:"Travel"},{id:3,name:"Shopping"},{id:4,name:"Bills"},{id:5,name:"Rent"},{id:6,name:"Entertainment"},{id:7,name:"Health"},{id:8,name:"Education"},{id:9,name:"Subscription"},{id:10,name:"Other"}];
+export const INCOME_CATEGORIES=[{id:101,name:"Salary"},{id:102,name:"Freelance"},{id:103,name:"Business"},{id:104,name:"Investment"},{id:105,name:"Gift"},{id:106,name:"Other"}];
+export const ACCOUNT_TYPES=["Cash","Bank","Credit card","Wallet","Savings"];
+export const FREQUENCIES=["Daily","Weekly","Monthly","Yearly"];
+export const WEEKDAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
