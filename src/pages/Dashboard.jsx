@@ -61,16 +61,7 @@ const formatMoney = (minorUnits = 0, currency = "INR") => {
   }).format((Number(minorUnits) || 0) / divisor);
 };
 
-const formatCompactMoney = (value, currency = "INR") => {
-  const digits = getCurrencyDigits(currency);
 
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format((Number(value) || 0) / 10 ** digits);
-};
 
 const formatMonth = (month) => {
   if (!month) return "";
