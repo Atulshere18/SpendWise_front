@@ -63,6 +63,14 @@ const formatMoney = (minorUnits = 0, currency = "INR") => {
 
 
 
+const formatCompactCurrency = (value, currency = "INR") =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency,
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(Number(value) || 0);
+
 const formatMonth = (month) => {
   if (!month) return "";
 
@@ -477,10 +485,10 @@ export default function Dashboard() {
       <div className="grid min-w-0 gap-5 xl:grid-cols-5">
         <div className="xl:col-span-3">
           <SectionCard title="Income vs Expenses">
-            {chartData.length === 0 ? (
+            {!hasChartActivity ? (
               <EmptyState message="No spending trend available yet." />
             ) : (
-              <div className="h-72 w-full">
+              <div className="sw-chart-frame h-[320px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={chartData}
@@ -568,7 +576,7 @@ export default function Dashboard() {
               <EmptyState message="No expense categories available yet." />
             ) : (
               <>
-                <div className="h-56">
+                <div className="sw-chart-frame h-[250px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
