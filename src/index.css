@@ -505,6 +505,11 @@ tbody tr:hover { background: color-mix(in srgb, var(--sw-primary-soft) 34%, tran
 @media (max-width: 1023px) {
   .sw-main-content { padding-top: 24px; padding-bottom: 36px; }
 }
+@media (max-width: 900px) {
+  .sw-auth-layout { display: block; }
+  .sw-auth-story { display: none; }
+  .sw-auth-panel { min-height: 100vh; }
+}
 @media (max-width: 767px) {
   .sw-topbar { height: 64px; }
   .sw-main-content { padding: 20px 16px 32px; }
