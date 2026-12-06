@@ -65,6 +65,10 @@ export default function Topbar({ onMenuClick }) {
           <p className="text-[10px] font-semibold uppercase tracking-[0.13em] sw-text-muted">SpendWise workspace</p>
           <p className="mt-0.5 truncate text-[14px] font-bold tracking-[-0.02em]">{pageTitle}</p>
         </div>
+        <div className="min-w-0 sm:hidden">
+          <p className="truncate text-[13px] font-bold tracking-[-0.02em]">{pageTitle}</p>
+          <p className="text-[9px] font-semibold uppercase tracking-[0.12em] sw-text-muted">SpendWise</p>
+        </div>
 
         <form
           className="sw-search ml-1 hidden md:flex"
