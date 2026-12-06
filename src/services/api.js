@@ -1,9 +1,13 @@
-
 import axios from "axios";
 
+const defaultApiUrl = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "https://spend-wise-backend-mu.vercel.app";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000",
+  baseURL: (import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/+$/, ""),
   withCredentials: true,
+  timeout: 15000,
   headers: {
     "Content-Type": "application/json",
   },
@@ -63,9 +67,7 @@ api.interceptors.response.use(
       return api(originalRequest);
     } catch (refreshError) {
       setAccessToken(null);
-
       window.dispatchEvent(new Event("spendwise:session-expired"));
-
       return Promise.reject(refreshError);
     }
   }

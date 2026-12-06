@@ -233,7 +233,7 @@ function EmptyState({ message }) {
 
 function DashboardSkeleton() {
   return (
-    <div className="space-y-6 p-5 md:p-6">
+    <div className="sw-page-stack">
       <div className="h-12 w-64 animate-pulse rounded-xl bg-[var(--sw-border)]" />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -335,7 +335,7 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="p-6">
+      <div className="mx-auto max-w-3xl py-12">
         <div className="sw-card flex flex-col items-center gap-4 p-10 text-center">
           <p className="font-medium text-red-500">
             {typeof error === "string"
@@ -357,7 +357,7 @@ export default function Dashboard() {
 
   if (!dashboard) {
     return (
-      <div className="p-6">
+      <div className="mx-auto max-w-3xl py-12">
         <EmptyState message="Dashboard data is unavailable." />
         <div className="mt-4 flex justify-center">
           <button
@@ -385,7 +385,7 @@ export default function Dashboard() {
         : "evening";
 
   return (
-    <div className="space-y-6 p-5 md:p-6">
+    <div className="sw-page-stack">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>

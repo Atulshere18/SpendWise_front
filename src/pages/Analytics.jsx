@@ -9,9 +9,9 @@ export default function Analytics(){
  const [filters,setFilters]=useState({period:"month",currency:"INR"});
  const loader=useCallback(()=>analyticsService.get(filters),[filters]),{data,loading,error,reload}=useResource(loader);
  const accountLoader=useCallback(async()=>(await accountService.list()).accounts||[],[]),accounts=useResource(accountLoader),currencies=[...new Set((accounts.data||[]).map(a=>a.currency))];
- const summary=data?.summary||{},trends=data?.spendingTrends||[],categories=data?.categoryBreakdown||[];
- const chart=useMemo(()=>trends.map(x=>({label:x.date,Income:Number(x.incomeMinor||0)/(10**currencyDigits(filters.currency)),Expenses:Number(x.netExpensesMinor||0)/(10**currencyDigits(filters.currency))})),[trends,filters.currency]);
- const breakdown=useMemo(()=>categories.filter(x=>Number(x.netExpensesMinor)>0).map(x=>({...x,name:x.categoryName||"Category"})),[categories]);
+ const summary=data?.summary||{},trends=data?.spendingTrends,categories=data?.categoryBreakdown;
+ const chart=useMemo(()=>(trends||[]).map(x=>({label:x.date,Income:Number(x.incomeMinor||0)/(10**currencyDigits(filters.currency)),Expenses:Number(x.netExpensesMinor||0)/(10**currencyDigits(filters.currency))})),[trends,filters.currency]);
+ const breakdown=useMemo(()=>(categories||[]).filter(x=>Number(x.netExpensesMinor)>0).map(x=>({...x,name:x.categoryName||"Category"})),[categories]);
  const range=data?.dateRange;
  return <div className="space-y-5"><PageHeader title="Analytics" description="Understand cash flow, spending patterns and savings performance." action={<button className="sw-button-secondary" onClick={()=>reload()}><RefreshCw size={15}/>Refresh</button>}/>
  <div className="sw-card grid gap-3 p-4 sm:grid-cols-2"><SelectField label="Reporting period" value={filters.period} onChange={e=>setFilters(o=>({...o,period:e.target.value}))}><option value="week">This week</option><option value="month">This month</option><option value="3months">Last 3 months</option><option value="year">This year</option></SelectField><SelectField label="Currency" value={filters.currency} onChange={e=>setFilters(o=>({...o,currency:e.target.value}))}>{(currencies.length?currencies:["INR"]).map(c=><option key={c}>{c}</option>)}</SelectField></div>
