@@ -92,7 +92,7 @@ export default function Login() {
 
       <section className="sw-auth-panel">
         <div className="sw-auth-form-shell">
-          <div className="mb-7 flex items-center gap-3 md:hidden">
+          <div className="mb-7 hidden items-center gap-3 max-[1020px]:flex">
             <div className="sw-brand-mark"><Wallet size={21} /></div>
             <div>
               <p className="text-[17px] font-extrabold tracking-[-0.04em]">SpendWise</p>
