@@ -294,13 +294,13 @@ input:-webkit-autofill {
   color: var(--sw-text);
   background: var(--sw-surface-secondary);
 }
-.sw-nav-link[data-active="true"] {
+.sw-nav-link.is-active {
   color: var(--sw-primary);
   background: var(--sw-primary-soft);
   border-color: color-mix(in srgb, var(--sw-primary) 14%, transparent);
   font-weight: 700;
 }
-.sw-nav-link[data-active="true"]::before {
+.sw-nav-link.is-active::before {
   position: absolute;
   top: 10px;
   bottom: 10px;
