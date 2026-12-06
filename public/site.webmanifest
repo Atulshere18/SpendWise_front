@@ -1,0 +1,17 @@
+{
+  "name": "SpendWise | Personal Finance",
+  "short_name": "SpendWise",
+  "description": "A clear personal finance workspace for accounts, transactions, budgets and savings goals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8f7",
+  "theme_color": "#087a58",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
