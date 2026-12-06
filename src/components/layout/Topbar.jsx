@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { Menu, Search, LogOut, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Search, LogOut, ArrowUpRight, Wifi, WifiOff, LoaderCircle } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ThemeSelector from "../ui/ThemeSelector";
 import { useAuth } from "../../context/AuthContext";
+import api from "../../services/api";
 
 const pageTitles = {
   "/": "Overview",
@@ -20,6 +21,36 @@ export default function Topbar({ onMenuClick }) {
   const location = useLocation();
   const { user, logout } = useAuth();
   const [search, setSearch] = useState("");
+  const [health, setHealth] = useState("checking");
+  const [healthMessage, setHealthMessage] = useState("Checking API and database connection");
+
+  useEffect(() => {
+    let active = true;
+
+    api.get("/api/v1/health", { timeout: 8000 })
+      .then((response) => {
+        if (!active) return;
+        const database = response.data?.data?.database;
+        if (response.data?.success && database === "connected") {
+          setHealth("connected");
+          setHealthMessage("SpendWise API and MongoDB are connected");
+        } else {
+          setHealth("offline");
+          setHealthMessage(response.data?.message || "Database is not connected");
+        }
+      })
+      .catch((error) => {
+        if (!active) return;
+        setHealth("offline");
+        setHealthMessage(
+          error.code === "ECONNABORTED"
+            ? "API health check timed out"
+            : "API is unreachable. Check VITE_API_URL and backend CORS settings."
+        );
+      });
+
+    return () => { active = false; };
+  }, []);
 
   const initials = (user?.name || user?.email || "SW")
     .split(/[\s@._-]+/)
@@ -75,7 +106,7 @@ export default function Topbar({ onMenuClick }) {
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
-            submitSearch({ key: "Enter", preventDefault: () => {} });
+            navigate(search.trim() ? `/transactions?search=${encodeURIComponent(search.trim())}` : "/transactions");
           }}
         >
           <Search size={16} className="shrink-0 sw-text-muted" />
@@ -92,8 +123,28 @@ export default function Topbar({ onMenuClick }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div
+          className="hidden items-center gap-2 rounded-full border px-3 py-2 text-[10px] font-semibold md:inline-flex"
+          style={{ borderColor: "var(--sw-border)", background: "var(--sw-surface)" }}
+          role="status"
+          aria-live="polite"
+          title={healthMessage}
+        >
+          {health === "checking" ? (
+            <LoaderCircle size={13} className="animate-spin sw-text-muted" />
+          ) : health === "connected" ? (
+            <Wifi size={13} style={{ color: "var(--sw-income)" }} />
+          ) : (
+            <WifiOff size={13} className="text-red-500" />
+          )}
+          <span className={health === "offline" ? "text-red-500" : "sw-text-muted"}>
+            {health === "checking" ? "Checking connection" : health === "connected" ? "Database connected" : "API unavailable"}
+          </span>
+        </div>
+
         <ThemeSelector />
         <span className="hidden h-8 w-px sm:block" style={{ background: "var(--sw-border)" }} />
+
         <button
           type="button"
           onClick={() => navigate("/settings")}
@@ -107,13 +158,8 @@ export default function Topbar({ onMenuClick }) {
           </span>
           <ArrowUpRight size={14} className="mr-1 hidden sw-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 lg:block" />
         </button>
-        <button
-          type="button"
-          onClick={handleLogout}
-          title="Sign out"
-          aria-label="Sign out"
-          className="sw-icon-button"
-        >
+
+        <button type="button" onClick={handleLogout} title="Sign out" aria-label="Sign out" className="sw-icon-button">
           <LogOut size={18} />
         </button>
       </div>
