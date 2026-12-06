@@ -1,3 +1,5 @@
+/* eslint-disable react-refresh/only-export-components */
+
 
 import {
   createContext,
@@ -70,7 +72,7 @@ export function AuthProvider({ children }) {
         if (mounted) {
           applyAuth(data);
         }
-      } catch (error) {
+      } catch {
         if (mounted) {
           setAccessToken(null);
           setUser(null);
