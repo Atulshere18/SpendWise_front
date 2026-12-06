@@ -52,8 +52,8 @@ export default function Register() {
       </div>
 
       <section className="sw-auth-story">
-        <div className="relative z-10">
-          <div className="mb-20 flex items-center gap-3">
+        <div className="sw-auth-story-content relative z-10">
+          <div className="sw-auth-brand flex items-center gap-3">
             <div className="grid h-11 w-11 place-items-center rounded-[14px] border border-white/15 bg-white/10 text-white">
               <Wallet size={22} />
             </div>
@@ -63,30 +63,28 @@ export default function Register() {
             </div>
           </div>
 
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-200">Start with a clear view</p>
-          <h1 className="max-w-[540px] text-4xl font-semibold leading-[1.12] tracking-[-0.055em] sm:text-5xl xl:text-[56px]">
-            Build better money habits, one step at a time.
-          </h1>
-          <p className="mt-6 max-w-[460px] text-[14px] leading-7 text-emerald-50/70">
-            Create your workspace and bring everyday money decisions into focus.
-          </p>
+          <div className="sw-auth-intro">
+            <p className="sw-auth-kicker">Start with a clear view</p>
+            <h1 className="sw-auth-title">Build better money habits, one step at a time.</h1>
+            <p className="sw-auth-description">Create your workspace and bring everyday money decisions into focus.</p>
+          </div>
 
-          <div className="mt-12 max-w-[480px] space-y-5">
+          <div className="sw-auth-highlights">
             {highlights.map(({ icon: Icon, title, copy }) => (
-              <div key={title} className="flex items-start gap-4">
-                <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.07] text-emerald-200">
+              <div key={title} className="sw-auth-highlight">
+                <span className="sw-auth-highlight-icon">
                   <Icon size={18} />
                 </span>
-                <span>
-                  <span className="block text-[13px] font-semibold text-white">{title}</span>
-                  <span className="mt-1 block text-[12px] leading-5 text-emerald-50/60">{copy}</span>
+                <span className="sw-auth-highlight-copy">
+                  <span className="sw-auth-highlight-title">{title}</span>
+                  <span className="sw-auth-highlight-description">{copy}</span>
                 </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center gap-2 text-[11px] text-emerald-50/50">
+        <div className="sw-auth-footnote relative z-10 flex items-center gap-2 text-[11px] text-emerald-50/50">
           <ShieldCheck size={14} />
           <span>A personal space for your financial records.</span>
         </div>
