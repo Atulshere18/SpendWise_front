@@ -25,6 +25,8 @@ export function useDashboard() {
   }, []);
 
   useEffect(() => {
+    // Trigger the asynchronous initial dashboard request on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchDashboard();
   }, [fetchDashboard]);
 
