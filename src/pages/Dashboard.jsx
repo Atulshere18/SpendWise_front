@@ -20,6 +20,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  Legend,
   PieChart,
   Pie,
   Cell,
@@ -62,6 +63,14 @@ const formatMoney = (minorUnits = 0, currency = "INR") => {
 };
 
 
+
+const formatCompactCurrency = (value, currency = "INR") =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency,
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(Number(value) || 0);
 
 const formatMonth = (month) => {
   if (!month) return "";
@@ -326,6 +335,8 @@ export default function Dashboard() {
     }));
   }, [trendMonths, currency]);
 
+  const hasChartActivity = chartData.some((item) => item.income > 0 || item.expenses > 0);
+
   const recentTransactions =
     dashboard?.recentTransactions || [];
 
@@ -475,85 +486,83 @@ export default function Dashboard() {
 
       {/* Charts */}
       <div className="grid min-w-0 gap-5 xl:grid-cols-5">
-        <div className="xl:col-span-3">
+        <div className="min-w-0 xl:col-span-3">
           <SectionCard title="Income vs Expenses">
-            {chartData.length === 0 ? (
-              <EmptyState message="No spending trend available yet." />
+            {!hasChartActivity ? (
+              <EmptyState message="No income or expense activity yet. Add a transaction to see your trend." />
             ) : (
-              <div className="h-72 w-full">
+              <div className="sw-chart-frame h-[320px] w-full min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={chartData}
-                    barGap={8}
-                    margin={{
-                      top: 10,
-                      right: 8,
-                      left: 0,
-                      bottom: 0,
-                    }}
+                    barGap={7}
+                    barCategoryGap="22%"
+                    margin={{ top: 12, right: 12, left: 4, bottom: 8 }}
                   >
                     <CartesianGrid
-                      strokeDasharray="3 3"
+                      strokeDasharray="3 5"
                       vertical={false}
                       stroke="var(--sw-border)"
                     />
-
                     <XAxis
                       dataKey="month"
                       axisLine={false}
                       tickLine={false}
-                      tick={{
-                        fill: "var(--sw-text-secondary)",
-                        fontSize: 12,
-                      }}
+                      tickMargin={9}
+                      minTickGap={18}
+                      tick={{ fill: "var(--sw-text-secondary)", fontSize: 11 }}
                     />
-
                     <YAxis
                       axisLine={false}
                       tickLine={false}
-                      width={75}
-                      tick={{
-                        fill: "var(--sw-text-secondary)",
-                        fontSize: 11,
-                      }}
-                      tickFormatter={(value) =>
-                        new Intl.NumberFormat("en-IN", {
-                          notation: "compact",
-                          maximumFractionDigits: 1,
-                        }).format(value)
-                      }
+                      width={78}
+                      tickMargin={8}
+                      tickCount={5}
+                      tick={{ fill: "var(--sw-text-secondary)", fontSize: 10 }}
+                      tickFormatter={(value) => formatCompactCurrency(value, currency)}
                     />
-
                     <Tooltip
+                      cursor={{ fill: "var(--sw-surface-tertiary)", opacity: 0.45 }}
                       contentStyle={{
                         background: "var(--sw-surface)",
                         border: "1px solid var(--sw-border)",
                         borderRadius: "12px",
                         color: "var(--sw-text)",
+                        boxShadow: "var(--sw-shadow-raised)",
+                        fontSize: 12,
                       }}
-                      formatter={(value) =>
+                      formatter={(value, name) => [
                         formatMoney(
-                          Math.round(
-                            Number(value) *
-                              10 ** getCurrencyDigits(currency)
-                          ),
+                          Math.round(Number(value) * 10 ** getCurrencyDigits(currency)),
                           currency
-                        )
-                      }
+                        ),
+                        name,
+                      ]}
                     />
-
+                    <Legend
+                      verticalAlign="bottom"
+                      height={28}
+                      iconType="circle"
+                      iconSize={8}
+                      formatter={(value) => (
+                        <span style={{ color: "var(--sw-text-secondary)", fontSize: 11, marginLeft: 3 }}>
+                          {value}
+                        </span>
+                      )}
+                    />
                     <Bar
                       dataKey="income"
                       name="Income"
-                      fill="#10B981"
-                      radius={[5, 5, 0, 0]}
+                      fill="#0F9B6C"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={30}
                     />
-
                     <Bar
                       dataKey="expenses"
                       name="Expenses"
-                      fill="#F87171"
-                      radius={[5, 5, 0, 0]}
+                      fill="#E4777C"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={30}
                     />
                   </BarChart>
                 </ResponsiveContainer>
@@ -562,77 +571,66 @@ export default function Dashboard() {
           </SectionCard>
         </div>
 
-        <div className="xl:col-span-2">
+        <div className="min-w-0 xl:col-span-2">
           <SectionCard title="Expense Breakdown">
             {categoryData.length === 0 ? (
               <EmptyState message="No expense categories available yet." />
             ) : (
               <>
-                <div className="h-56">
+                <div className="sw-chart-frame h-[250px] w-full min-w-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={categoryData}
                         dataKey="netExpenseMinor"
                         nameKey="categoryName"
-                        innerRadius={62}
-                        outerRadius={90}
+                        cx="50%"
+                        cy="47%"
+                        innerRadius="54%"
+                        outerRadius="79%"
                         paddingAngle={3}
+                        stroke="var(--sw-surface)"
+                        strokeWidth={2}
                       >
                         {categoryData.map((item, index) => (
                           <Cell
                             key={`${item.categoryId}-${item.categorySource}`}
-                            fill={
-                              CHART_COLORS[
-                                index % CHART_COLORS.length
-                              ]
-                            }
+                            fill={CHART_COLORS[index % CHART_COLORS.length]}
                           />
                         ))}
                       </Pie>
-
                       <Tooltip
-                        formatter={(value) =>
-                          formatMoney(value, currency)
-                        }
+                        formatter={(value) => formatMoney(value, currency)}
                         contentStyle={{
                           background: "var(--sw-surface)",
                           border: "1px solid var(--sw-border)",
                           borderRadius: "12px",
                           color: "var(--sw-text)",
+                          boxShadow: "var(--sw-shadow-raised)",
+                          fontSize: 12,
                         }}
                       />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
 
-                <div className="mt-3 space-y-3">
+                <div className="mt-2 space-y-3">
                   {categoryData.slice(0, 5).map((item, index) => (
                     <div
                       key={`${item.categoryId}-${item.categorySource}`}
-                      className="flex items-center justify-between gap-3"
+                      className="flex min-w-0 items-center justify-between gap-3"
                     >
                       <div className="flex min-w-0 items-center gap-2">
                         <span
-                          className="h-3 w-3 shrink-0 rounded-full"
-                          style={{
-                            backgroundColor:
-                              CHART_COLORS[
-                                index % CHART_COLORS.length
-                              ],
-                          }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{ background: CHART_COLORS[index % CHART_COLORS.length] }}
                         />
-
-                        <span className="truncate text-sm text-[var(--sw-text)]">
+                        <span className="truncate text-[12px] text-[var(--sw-text)]">
                           {item.categoryName}
                         </span>
                       </div>
-
-                      <span className="shrink-0 text-sm font-medium text-[var(--sw-text)]">
-                        {formatMoney(
-                          item.netExpenseMinor,
-                          currency
-                        )}
+                      <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[var(--sw-text)]">
+                        {formatMoney(item.netExpenseMinor, currency)}
                       </span>
                     </div>
                   ))}
