@@ -18,6 +18,8 @@ export function useResource(loader) {
   }, [loader]);
 
   useEffect(() => {
+    // Load the requested resource when its loader changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     reload();
   }, [reload]);
 
