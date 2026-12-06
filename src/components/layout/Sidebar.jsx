@@ -30,17 +30,10 @@ function NavigationLink({ item, onClose }) {
       to={item.path}
       end={item.path === "/"}
       onClick={onClose}
-      className={({ isActive }) => "sw-nav-link"}
-      style={({ isActive }) => ({})}
-      data-active={undefined}
+      className={({ isActive }) => "sw-nav-link" + (isActive ? " is-active" : "")}
     >
-      {({ isActive }) => (
-        <>
-          <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-          <span>{item.label}</span>
-          {isActive && <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: "var(--sw-primary)" }} />}
-        </>
-      )}
+      <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+      <span>{item.label}</span>
     </NavLink>
   );
 }
@@ -96,16 +89,10 @@ export default function Sidebar({ open, onClose }) {
           <NavLink
             to="/settings"
             onClick={onClose}
-            className="sw-nav-link"
-            data-active={undefined}
+            className={({ isActive }) => "sw-nav-link" + (isActive ? " is-active" : "")}
           >
-            {({ isActive }) => (
-              <>
-                <Settings size={18} strokeWidth={1.9} aria-hidden="true" />
-                <span>Settings</span>
-                {isActive && <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: "var(--sw-primary)" }} />}
-              </>
-            )}
+            <Settings size={18} strokeWidth={1.9} aria-hidden="true" />
+            <span>Settings</span>
           </NavLink>
         </nav>
 
